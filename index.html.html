@@ -192,6 +192,7 @@ header{padding-bottom:4px}
 @media (prefers-reduced-motion:reduce){.nav button.on::before{animation:none}}
 .rm{padding-left:52px}
 .rlg{margin:0 0 14px}.rlg summary{cursor:pointer;padding:10px 4px;color:var(--mut);font-size:15px}.ri{border-bottom:1px solid var(--line);padding:8px 4px}.ri small{color:var(--mut);font-size:12px}.ri p{margin:2px 0 0;line-height:1.8}
+[data-v=h][data-mode=e] .rlg summary{background:var(--btn);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px 16px;box-shadow:3px 4px 10px rgba(0,0,0,.18)}
 .sbar{display:flex;align-items:center;margin:14px 0 4px}
 .trk{flex:1;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
 .trk i{display:block;height:100%;border-radius:999px;background:linear-gradient(to left,var(--acc),var(--hl));transition:width .6s}
@@ -635,7 +636,7 @@ document.getElementById('xo').addEventListener('click',function(e){if(e.target.i
 var wasAll={};
 function celebrate(){
  var f=prof&&prof.g==='f',el=document.getElementById('cel');
- el.innerHTML='<div class="cb" role="status"><svg class="star got" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><div><b>ما شاء الله</b><span>'+(f?'الله يثبتكِ':'الله يثبتك')+'</span></div></div>';
+ el.innerHTML='<div class="cb" role="status"><svg class="star got" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><div><b>ما شاء الله</b><span>'+(mode==='n'?(f?'تصبحين على خير':'تصبح على خير'):(f?'الله يثبتكِ':'الله يثبتك'))+'</span></div></div>';
  el.classList.add('show');vib([20,40,20]);clearTimeout(celebrate.t);celebrate.t=setTimeout(function(){el.classList.remove('show')},4500)}
 document.getElementById('cel').addEventListener('click',function(){this.classList.remove('show')});
 var NB=33,SP=360/NB,built=false;
