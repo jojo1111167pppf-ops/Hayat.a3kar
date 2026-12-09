@@ -566,7 +566,7 @@ function decoRem(){var e=document.getElementById('rem'),r=e.querySelector('.rm')
 function chart(){
  var t=new Date(),dow=t.getDay(),n=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعه','سبت'],L=8,R=6,T=8,B=26,W=340,H=210,pw=W-L-R,ph=H-T-B,bw=pw/7,s='';
  for(var g=0;g<=5;g++){var y=T+ph*(1-g/5);s+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/>'}
- for(var i=0;i<7;i++){var k=dk(new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+i)),r=hist[k]||{},vm=r.mf!==undefined?r.mf:(r.m?1:0),ve=r.ef!==undefined?r.ef:(r.e?1:0),x=L+i*bw;
+ for(var i=0;i<7;i++){var k=dk(new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+i)),r=hist[k]||{},vm=r.m?1:0,ve=r.e?1:0,x=L+i*bw;
   s+='<rect x="'+(x+bw*.1)+'" y="'+(T+ph*(1-ve))+'" width="'+bw*.38+'" height="'+ph*ve+'" rx="3" fill="#62786A"/><rect x="'+(x+bw*.52)+'" y="'+(T+ph*(1-vm))+'" width="'+bw*.38+'" height="'+ph*vm+'" rx="3" fill="#7D9A85"/><text class="tx" x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+n[i]+'</text>'}
  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="إحصائية الالتزام الأسبوعية" style="direction:ltr">'+s+'</svg>'}
 function renderProf(){
