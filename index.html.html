@@ -471,7 +471,7 @@ function renderProf(){
  var t=new Date(),dow=(t.getDay()+1)%7,nm=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],c='',n=0;
  for(var i=0;i<7;i++){var k=dk(new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+i)),r=hist[k]||{};n+=(r.m?1:0)+(r.e?1:0);
  c+='<div'+(i===dow?' class="today"':'')+(i>dow?' style="opacity:.4"':'')+'><b>'+nm[i]+'</b><div class="dot'+(r.m?' on':'')+'">'+(r.m?'✓':'ص')+'</div><div class="dot'+(r.e?' on':'')+'">'+(r.e?'✓':'م')+'</div></div>'}
- h='<div class="card"><h2>التزامك هذا الأسبوع</h2><div class="wk">'+c+'</div><div class="bar"><i style="width:'+(n/14*100)+'%"></i></div><p class="prog">أتممت '+nf(n)+' من '+nf(14)+' (ص للصباح، م للمساء، والعلامة ✓ عند إتمام كل أذكاره). الأسبوع يبدأ من السبت.</p><div class="row"><button class="lnk" id="ed">تغيير الاسم</button><button class="lnk" id="dl">حذف ملفي</button></div></div>'}
+ h='<div class="card"><h2>التزامك هذا الأسبوع</h2><div class="wk">'+c+'</div><p class="prog">أتممت '+nf(n)+' من '+nf(14)+' (ص للصباح، م للمساء، والعلامة ✓ عند إتمام كل أذكاره). الأسبوع يبدأ من السبت ويتجدد كل أسبوع.</p><div class="row"><button class="lnk" id="ed">تغيير الاسم</button><button class="lnk" id="dl">حذف ملفي</button></div></div>'}
  document.getElementById('prof').innerHTML=h}
 function render(){
  var R=document.documentElement,f=mode==='f',p=mode==='p',l=!f&&!p;delAsk=false;
@@ -572,7 +572,10 @@ function chart(){
 function renderProf(){
  var el=document.getElementById('prof');
  if(!prof){el.innerHTML='<div class="ch"><p class="lnote">سجّل دخولك عشان تشوف إحصائية التزامك بأذكار الصباح والمساء.</p><button class="btn" id="op" type="button">تسجيل دخول</button></div>';return}
- el.innerHTML='<div class="ch"><h2 class="ct">التزامك هذا الأسبوع</h2><div class="lgd"><span><i style="background:#7D9A85"></i>أذكار الصباح</span><span><i style="background:#62786A"></i>أذكار المساء</span></div>'+chart()+'<div class="row" style="justify-content:center"><button class="lnk" id="ed2" type="button">تعديل بياناتي</button><button class="lnk" id="dl" type="button">حذف ملفي</button></div></div>'}
+ var t=new Date(),dow=(t.getDay()+1)%7,nm=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],c='',n=0;
+ for(var i=0;i<7;i++){var k=dk(new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+i)),r=hist[k]||{};n+=(r.m?1:0)+(r.e?1:0);
+  c+='<div'+(i===dow?' class="today"':'')+(i>dow?' style="opacity:.4"':'')+'><b>'+nm[i]+'</b><div class="dot'+(r.m?' on':'')+'">'+(r.m?'✓':'ص')+'</div><div class="dot'+(r.e?' on':'')+'">'+(r.e?'✓':'م')+'</div></div>'}
+ el.innerHTML='<div class="ch"><h2 class="ct">التزامك هذا الأسبوع</h2><div class="wk">'+c+'</div><p class="prog">أتممت '+nf(n)+' من '+nf(14)+' (ص للصباح، م للمساء، والعلامة ✓ عند إتمام كل أذكاره). الأسبوع يبدأ من السبت ويتجدد كل أسبوع.</p><div class="row" style="justify-content:center"><button class="lnk" id="ed2" type="button">تعديل بياناتي</button><button class="lnk" id="dl" type="button">حذف ملفي</button></div></div>'}
 function markG(){document.querySelectorAll('.av button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===gsel)})}
 function openModal(){document.getElementById('nm2').value=prof?prof.name:'';gsel=prof&&prof.g||null;markG();document.getElementById('md').classList.remove('hide')}
 function closeModal(){document.getElementById('md').classList.add('hide');seen=true;try{localStorage.setItem('adhkar-seen','1')}catch(e){}}
