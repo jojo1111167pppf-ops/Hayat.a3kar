@@ -233,7 +233,7 @@ header{padding-bottom:4px}
 @keyframes tick{0%,100%{transform:translateX(0)}30%{transform:translateX(-1.5px)}70%{transform:translateX(1.5px)}}
 .tick{animation:tick .12s}
 :root{--sn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z'/%3E%3Cpath d='M10 21a2 2 0 0 0 4 0'/%3E%3C/svg%3E");--sf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z'/%3E%3Cpath d='M10 21a2 2 0 0 0 4 0'/%3E%3Cpath d='M4 4l16 16'/%3E%3C/svg%3E")}
-.ch{display:flex;justify-content:flex-end;margin:-8px -8px 0}
+.sbar{display:flex;justify-content:flex-end;margin:-8px -8px 0}
 .sdb{width:40px;height:40px;border:0;background:none;padding:0;color:var(--mut);cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sdb .ic{width:22px;height:22px;--m:var(--sn)}
 .sdb[aria-pressed=false] .ic{--m:var(--sf);opacity:.7}
@@ -257,7 +257,7 @@ header{padding-bottom:4px}
 <section id="list">
 <div id="xo"></div>
 <div id="pr" class="chips"></div>
-<div class="ch" style="margin:6px 0 14px"><button class="sdb" type="button" aria-pressed="true"><i class="ic"></i></button></div>
+<div class="sbar" style="margin:6px 0 14px"><button class="sdb" type="button" aria-pressed="true"><i class="ic"></i></button></div>
 <div class="bar"><i id="pb"></i></div>
 <div class="prog" id="pt"></div>
 <div id="cards"></div>
@@ -281,7 +281,7 @@ header{padding-bottom:4px}
 <div class="nav"><button data-go="z"><span>  حين الآذان ومابعده </span><i class="ic" style="--m:var(--i6)"></i></button><button data-go="a"><span>ذكــر ما بعد الـصــلاة  </span><i class="ic" style="--m:var(--i5)"></i></button><button data-go="m"><span>أذكــــــــار الـــصـــبـــــــــــاح </span><i class="ic" style="--m:var(--i1)"></i></button><button data-go="e"><span>أذكــــــــار الــــــــمـــســـاء</span><i class="ic" style="--m:var(--i2)"></i></button><button data-go="n"><span> أذكـــــــار ما قبل النوم  </span><i class="ic" style="--m:var(--i3)"></i></button><button data-go="f"><span>مــــــــــــســـــبــــاحـــــــيّ</span><i class="ic" style="--m:var(--i4)"></i></button></div></div>
 </section>
 <section id="free" class="free hide">
-<div class="ch" style="justify-content:center;margin:0 0 8px"><button class="sdb" type="button" aria-pressed="true"><i class="ic"></i></button></div>
+<div class="sbar" style="justify-content:center;margin:0 0 8px"><button class="sdb" type="button" aria-pressed="true"><i class="ic"></i></button></div>
 <button class="big" id="fb" aria-label="اضغط للعد"></button>
 <div class="whl hide" id="wb" role="button" tabindex="0" aria-label="الخرزة التالية"><span class="rot" id="rot"></span><b id="wn"></b><small id="wr"></small></div>
 <div class="msg" id="fm" aria-live="polite"></div>
